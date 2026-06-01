@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Movimientos de inventario</h1>
+<section class="panel">
+<form class="form grid" method="post">
+    <label>Producto
+        <select name="producto_id" required>
+            {% for p in productos %}
+                <option value="{{ p.id }}">{{ p.nombre }} - Stock: {{ p.cantidad }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Tipo
+        <select name="tipo" required>
+            <option value="entrada">Entrada</option>
+            <option value="salida">Salida</option>
+        </select>
+    </label>
+    <label>Cantidad<input type="number" name="cantidad" min="1" required></label>
+    <label>Observación<input type="text" name="observacion" placeholder="Compra, venta, ajuste..."></label>
+    <button class="btn" type="submit">Registrar movimiento</button>
+</form>
+</section>
+<section class="panel">
+<h2>Historial</h2>
+<table>
+    <thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Observación</th></tr></thead>
+    <tbody>
+    {% for m in movimientos %}
+        <tr><td>{{ m.fecha.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ m.producto.nombre }}</td><td>{{ m.tipo }}</td><td>{{ m.cantidad }}</td><td>{{ m.observacion }}</td></tr>
+    {% else %}
+        <tr><td colspan="5">No hay movimientos registrados.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</section>
+{% endblock %}

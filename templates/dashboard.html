@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Dashboard de inventarios</h1>
+<section class="cards">
+    <article class="card"><span>Total productos</span><strong>{{ total_productos }}</strong></article>
+    <article class="card"><span>Total unidades</span><strong>{{ total_unidades }}</strong></article>
+    <article class="card"><span>Bajo stock</span><strong>{{ bajo_stock }}</strong></article>
+    <article class="card"><span>Valor inventario</span><strong>${{ '{:,.0f}'.format(valor_inventario) }}</strong></article>
+</section>
+
+<section class="panel">
+    <h2>Productos registrados</h2>
+    <table>
+        <thead><tr><th>Producto</th><th>Categoría</th><th>Cantidad</th><th>Precio</th><th>Valor total</th></tr></thead>
+        <tbody>
+        {% for p in productos %}
+            <tr>
+                <td>{{ p.nombre }}</td><td>{{ p.categoria }}</td><td>{{ p.cantidad }}</td>
+                <td>${{ '{:,.0f}'.format(p.precio) }}</td><td>${{ '{:,.0f}'.format(p.valor_total) }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="panel">
+    <h2>Últimos movimientos</h2>
+    <table>
+        <thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Observación</th></tr></thead>
+        <tbody>
+        {% for m in ultimos_movimientos %}
+            <tr><td>{{ m.fecha.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ m.producto.nombre }}</td><td>{{ m.tipo }}</td><td>{{ m.cantidad }}</td><td>{{ m.observacion }}</td></tr>
+        {% else %}
+            <tr><td colspan="5">No hay movimientos registrados.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

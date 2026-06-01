@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ 'Editar producto' if producto else 'Nuevo producto' }}</h1>
+<form class="form" method="post">
+    <label>Nombre<input type="text" name="nombre" required value="{{ producto.nombre if producto else '' }}"></label>
+    <label>Categoría<input type="text" name="categoria" required value="{{ producto.categoria if producto else 'General' }}"></label>
+    <label>Descripción<textarea name="descripcion">{{ producto.descripcion if producto else '' }}</textarea></label>
+    <label>Cantidad<input type="number" name="cantidad" min="0" required value="{{ producto.cantidad if producto else 0 }}"></label>
+    <label>Precio<input type="number" name="precio" min="0" step="0.01" required value="{{ producto.precio if producto else 0 }}"></label>
+    <button class="btn" type="submit">Guardar</button>
+    <a class="btn secondary" href="{{ url_for('listar_productos') }}">Cancelar</a>
+</form>
+{% endblock %}
